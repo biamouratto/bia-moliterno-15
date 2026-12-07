@@ -236,8 +236,10 @@ function atualizarContagem() {
     String(Math.floor(diferenca / 1000) % 60).padStart(2,"0");
 }
 
-atualizarContagem();
-setInterval(atualizarContagem, 1000);
+window.addEventListener("load", function() {
+  atualizarContagem();
+  setInterval(atualizarContagem, 1000);
+});
 </script>
 
 <body>
