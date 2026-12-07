@@ -206,42 +206,6 @@ footer{
   color:#eaff00;
 }
 
-</style>
-</head>
-
-<script>
-const festa = new Date("2027-04-10T00:00:00-03:00").getTime();
-
-function atualizarContagem() {
-  const agora = Date.now();
-  const diferenca = festa - agora;
-
-  if (diferenca <= 0) {
-    document.querySelector(".countdown p").textContent =
-      "CHEGOU O GRANDE DIA!";
-    document.querySelector(".timer").style.display = "none";
-    return;
-  }
-
-  document.getElementById("days").textContent =
-    Math.floor(diferenca / 86400000);
-
-  document.getElementById("hours").textContent =
-    String(Math.floor(diferenca / 3600000) % 24).padStart(2,"0");
-
-  document.getElementById("minutes").textContent =
-    String(Math.floor(diferenca / 60000) % 60).padStart(2,"0");
-
-  document.getElementById("seconds").textContent =
-    String(Math.floor(diferenca / 1000) % 60).padStart(2,"0");
-}
-
-window.addEventListener("load", function() {
-  atualizarContagem();
-  setInterval(atualizarContagem, 1000);
-});
-</script>
-
 <body>
 <div class="page">
 
@@ -322,5 +286,41 @@ window.addEventListener("load", function() {
 
 <footer>10.04.2027 — SAVE THE DATE</footer>
 </div>
+</style>
+</head>
+
+<script>
+const festa = new Date("2027-04-10T00:00:00-03:00").getTime();
+
+function atualizarContagem() {
+  const agora = Date.now();
+  const diferenca = festa - agora;
+
+  if (diferenca <= 0) {
+    document.querySelector(".countdown p").textContent =
+      "CHEGOU O GRANDE DIA!";
+    document.querySelector(".timer").style.display = "none";
+    return;
+  }
+
+  document.getElementById("days").textContent =
+    Math.floor(diferenca / 86400000);
+
+  document.getElementById("hours").textContent =
+    String(Math.floor(diferenca / 3600000) % 24).padStart(2,"0");
+
+  document.getElementById("minutes").textContent =
+    String(Math.floor(diferenca / 60000) % 60).padStart(2,"0");
+
+  document.getElementById("seconds").textContent =
+    String(Math.floor(diferenca / 1000) % 60).padStart(2,"0");
+}
+
+window.addEventListener("load", function() {
+  atualizarContagem();
+  setInterval(atualizarContagem, 1000);
+});
+</script>
+
 </body>
 </html>
